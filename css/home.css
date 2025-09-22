@@ -1,0 +1,44 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    background-color: #ffe3e3;
+    padding: 10px 20px;
+}
+.logo {
+    margin-right: 30px;
+}
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-weight: bold;
+}
+.hero-section {
+    background-image: url('images/another 1.jpg');
+    background-size: 80%;
+    background-repeat: no-repeat;
+    background-position: top center;
+    padding: 80px 20px;
+}
+.whatsapp-btn {
+    background-color: #ff85a2; /* Soft pink */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+footer {
+    background-color: #d2b48c;
+    color: #333;
+    text-align: center;
+    padding: relative;
+    bottom: 0;
+    width: 100%;
+}

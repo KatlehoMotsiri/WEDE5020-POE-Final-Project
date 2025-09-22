@@ -1,0 +1,291 @@
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    color: #3e2f2f;
+    overflow-x: hidden;
+   
+}
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #d4a5a5;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+}
+.sidebar .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 30px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+.sidebar ul li {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+.sidebar-icon {
+    color: #053b0a; 
+    margin-right: 10px;
+    vertical-align: middle;
+}
+.sidebar ul li a {
+    text-decoration: underline;
+    text-underline-position: under;
+    color: #053b0a;
+    font-weight: bold;
+    font-size: 1.05em;
+}   
+.sidebar ul li a.active, 
+.sidebar ul li a:hover { 
+    color: #d2f5b0;
+    text-underline-position: below;
+}
+/* Services Section */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+    margin-left: 40px;
+}
+.service {
+    background: #d2f5b0;
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+ .heading {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #013f0b;
+    grid-column: 1/span 2;
+    text-align: center;
+    font-weight: 800;
+}
+.service:hover {
+    background: #c1e7a0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+.service img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+.service p {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #053b0a;
+}
+.service h2 {
+    margin: 10px 0;
+    color: #053b0a;
+}
+
+/* Hero Section Styles */
+.page {
+    margin-left: 220px;
+    padding: 40px;
+    min-height: 100vh;
+    animation: pageFade 0.8s ease, pageRotate 0.8s ease;
+    background: #d2f5b0; 
+}
+/* Home and Services Page Specific Styles */
+.home-page {
+    background: #d2f5b0; /* light green */
+}
+
+.services-page {
+    background: #f7c6cc; /* pink */
+}
+.booking-page {
+    margin-left: 220px; 
+    min-height: 100vh;
+    background-color: #f7c6cc;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.booking-form-wrapper {
+    background: #d2f5b0; /* glass effect */
+    border-radius: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 1.5px 0 #f7c6cc inset;
+    max-width: 500px;
+    width: 100%;
+    padding: 40px 32px;
+    margin: 40px 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-image: url('../images/another 1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0 auto; 
+    border-radius: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 1.5px 0 #f7c6cc inset;
+    max-width: calc(90vw - 150px); /* nearly full width minus sidebar */
+    position: relative;
+    margin-left: 40px; 
+}
+
+.hero-content {
+    background: rgba(255, 255, 255, 0.25); /* semi-transparent white */
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    border-radius: 24px;
+    padding: 48px 32px;
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    backdrop-filter: blur(10px); /* glass effect */
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.185);
+}
+
+.hero-heading {
+    color: #013f0b;
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    font-weight: 800; /* bolder */
+    text-shadow: 0 2px 8px rgba(15, 12, 12, 0.12);
+}
+
+.hero-subheading {
+    color: #013f0b;
+    font-size: 1.5rem;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-weight: 700; /* bolder */
+    text-shadow: 0 2px 8px rgba(10, 9, 9, 0.12);
+}
+
+.hero-text {
+    font-size: 1.2rem;
+    margin-bottom: 24px;
+    color: #043b06;
+    font-weight: 600; /* bolder */
+    text-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #f7c6cc 60%, #f7c6cc 100%);
+    color: #db920b;
+    font-weight: bold;
+    padding: 14px 32px;
+    border-radius: 24px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    margin-top: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    transition: background 0.2s, color 0.2s;
+}
+.whatsapp-btn:hover {
+    background: linear-gradient(90deg, #705d05 60%, #57520f 100%);
+    color: #b37c06;
+}
+/* About Section */
+.about p {
+    color: #043b06;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+/* Footer */
+footer {
+    background: #f5ba4d; 
+    color: #053b0a;      /* Footer text color */
+    text-align: center;  
+    padding: 24px 0;     
+    font-weight: bold;   
+    font-size: 1.1em;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .swiper-container {
+        margin-left: 180px;
+        width:calc(100% - 180px);
+    }
+    .sidebar {
+        width:180px;
+    }
+}
+@media (max-width: 768px){
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        left: 0;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+    .sidebar ul {
+        display:none;
+        flex-direction: column;
+        background: #d4a5a5;
+        width: 100%;
+        text-align: center;
+    }
+    .sidebar ul.active {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .swiper-container {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 60px;
+    }
+}
+/* Responsive for hero section */
+@media (max-width: 900px) {
+    .hero-section {
+        max-width: 98vw;
+        border-radius: 24px;
+        margin: 20px;
+    }
+    .hero-content {
+        padding: 32px 12px;
+    }
+    .hero-heading {
+        font-size: 2rem;
+    }
+}
+
+@keyframes pageFade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+@keyframes pageRotate {
+    from {transform:rotateY(-30deg);}
+    to {transform:rotateY(0);}
+}

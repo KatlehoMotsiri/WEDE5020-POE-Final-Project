@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment - Studio24</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    <script src="https://kit.fontawesome.com/fc50e3df85.js" crossorigin="anonymous"></script>
+</head>
+<body >
+    <aside class="sidebar">
+<img src="images/Beauty Logo Design.png" alt="Studio24 Logo" id="logo" width="150" height="150">
+    <!-- Sidebar navigation with icons -->
+            <ul>
+                <li>
+                    <i class="fa-sharp fa-solid fa-house sidebar-icon" style="width:20px; height:20px;"></i>
+                    <a href="home.html">Home</a>
+                </li>
+                <li>
+                    <i class="fa-sharp fa-solid fa-wand-magic-sparkles sidebar-icon" style="width:20px; height:20px;"></i>
+                    <a href="services.html">Services</a>
+                </li>
+                <li>
+                    <i class="fa-sharp fa-solid fa-phone sidebar-icon" style="width:20px; height:20px;"></i>
+                    <a href="contact.html">Contact Us</a>
+                </li>
+                <li>
+                    <i class="fa-sharp fa-solid fa-calendar-days sidebar-icon" style="width:20px; height:20px;"></i>
+                    <a href="booking.html">Book Now</a>
+                </li>
+            </ul>
+    </aside>
+    
+    <main class="page booking-page">
+    <div class="booking-form-wrapper">
+        <h1>Book an Appointment With Us</h1>
+        <!-- Personal Info -->
+        <form action="thankyou.html" method="get">
+            <label for="name">Full Name:</label><br>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="_replyto" required><br><br>
+
+            <label for="phone">Phone Number:</label><br>
+            <input type="tel" id="phone" name="phone" required><br><br>
+
+        <!-- Service Selection -->
+            <label for="service">Select Service:</label><br>
+            <select id="service" name="service" required>
+            <option value="">--Please choose an option--</option>
+            <option value="manicure_pedicure">Manicure & Pedicure</option>
+            <option value="makeup">Makeup Services</option>
+            <option value="eyebrow_lash">Eyebrow & Lash Extensions</option>
+            <option value="massage">Massage Therapy</option>
+            </select><br><br>
+
+        <!-- Date and Time Selection -->
+            <label for="date">Preferred Date:</label><br>
+            <input type="date" id="date" name="date" required><br><br>
+
+            <label for="time">Preferred Time:</label><br>
+            <input type="time" id="time" name="time" required><br><br>
+            <!-- Notes -->
+            <label for="notes">Additional Notes:</label><br>
+            <textarea id="notes" name="notes" rows="4" cols="40"></textarea><br><br>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit Booking</button>
+            <input type="hidden" name="_redirect" value="thankyou.html">
+        </form>
+    </div>
+    </main>
+
+    <footer>
+        <p>&copy; ST10487211 2025 Studio24.</p>
+    </footer>
+    
+</body>
+</html>

@@ -1,0 +1,129 @@
+/* Reset to normalize across browsers */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html {
+    font-size: 16px; /* Base font size */
+    scroll-behavior: smooth;
+}
+/* Root pastel palette */
+:root {
+  --light-green: #d2f5b0; /* main background */
+  --deep-green: #537953; /* accent headings, buttons */
+  --soft-pink: #f7c6cc; /* highlights */
+  --earth-brown: #8d6e63; /* footer, subheadings */
+  --white: #ffffff;
+  --dark-text: #333333;  
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    background-color: var(--light-green);
+    color: var(--dark-text);
+    margin: 0;
+    padding: 0;
+}
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 0.75em;
+    color: var(--deep-green);
+}
+p {
+    margin-bottom: 1em;
+    color: var(--dark-text);
+}
+a {
+    text-decoration: none;
+    color: var(--primary-pink);
+    transition: color 0.3s;
+}
+a:hover {
+    color: var(--green-dark);
+}
+/* Header */
+header {
+    background: var(--deep-green);
+    color: var(--white);
+    text-align: center;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 5px solid var(--soft-pink);
+}
+
+header h1 {
+    font-family: 'Playfairr Display', serif;
+    font-size: 2.5rem;
+}
+
+/* Navigation Center */
+nav {
+    background: var(--soft-pink);
+    padding: 10px;
+    text-align: center;
+}
+nav a {
+    color: var(--dark-text);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--deep-green);
+}
+
+/* Services Gallery */
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding: 3rem 5%;
+    background: var(--primary-pink);
+}
+
+
+.service-card {
+    background: var(--white);
+    border: 2px solid var(--deep-green);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+.service-card:hover {
+    transform: scale(1.05);
+    background: var(--soft-pink);
+}
+.service-card h3 {
+    color: var(--deep-green);
+}
+/* Buttons */
+button {
+    background: var(--deep-green);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+button:hover {
+    background: var(--earth-brown);
+}
+/* Footer Section */
+footer {
+    background: var(--earth-brown);
+    color: var(--white);
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
