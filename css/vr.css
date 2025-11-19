@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+/* A-Frame specific styles for a smoother experience */
+a-scene {
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Popup Menu */
+.menu {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    
+    background: light orange (255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    width: 250px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border: 1px solid #d4a5a5;
+    color: #333;
+}
+
+.menu h3 {
+    color: #db920b;
+    margin-top: 0;
+    font-size: 1.5em;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #db920b;
+    color: #db920b;
+    cursor: pointer;
+    font-size: 16px;
+    transition: #db920b 0.3s;
+}
+
+.menu button:hover {
+    background: #a87207;
+}
+
+/* Loading Overlay */
+.loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d2f5b0; /* Light Green */
+    color: #053b0a; /* Dark Green Text */
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 9999;
+    transition: opacity 0.5s;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Styling for the navigation arrows for a better visual cue */
+.nav-arrow {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.nav-arrow:hover {
+    transform: scale(1.2, 1.2, 1.2);
+}

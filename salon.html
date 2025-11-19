@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Salon - Studio24 Beauty Salon VR</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!--Floating menu-->
+    <div id="mainMenu" class="menu">
+        <button onclick="teleportTo('MakeupZone')"">Makeup</button>
+        <button onclick="teleportTo('NailZone')">Nails/Pedi</button>
+        <button onclick="teleportTo('MassageZone')">Massage</button>
+        <button onclick="teleportTo('LashBrowZone')">Lashes & Brows</button>
+    </div>
+    <!--Floating UI Panel when in a room-->
+    <div id=""servicePanel" class="panel hidden"></div>
+    <canvas id="studioScene"></canvas>
+    <!--Libraries-->
+    <script src="js/three.min.js"></script>
+    <script src="js/GLTFLoader.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/gsap.min.js"></script>
+    <!--Main VR Script-->  
+    <script src="js/studio24.js"></script>
+</body>
+</html>  

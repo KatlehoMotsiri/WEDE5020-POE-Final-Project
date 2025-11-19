@@ -3,8 +3,8 @@ body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
     color: #3e2f2f;
-    overflow-x: hidden;
-   
+    overflow-x: hidden; /* Important to prevent horizontal scrollbar during rotation */
+    background-color: #f5ba4d; /* Light orange color for transition */ 
 }
 /* Sidebar */
 .sidebar {
@@ -15,6 +15,7 @@ body {
     top: 0;
     left: 0;
     padding: 20px;
+    z-index: 100; /* Ensure sidebar is always on top */
 }
 .sidebar .logo {
     font-size: 1.5em;
@@ -48,13 +49,79 @@ body {
     color: #d2f5b0;
     text-underline-position: below;
 }
+
+/* ---Content Container and 3D Cube Transition Setup--- */
+#content-container {
+margin-left: 220px; 
+    width: calc(100% - 220px); 
+    position: relative;
+    min-height: 100vh; 
+    
+    /* Set up 3D perspective for the cube effect */
+    transform-style: preserve-3d;
+    perspective: 1500px;
+    
+    /* Transition applied to the main content wrapper */
+    transition: transform 0.6s ease-in-out; 
+    transform-origin: center center;
+}
+
+/* Initial state (page loaded, no rotation) */
+#content-container.cube-center {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+}
+
+/* Exit: Rotating to the right (e.g., previous page) */
+.rotate-right-out {
+    transform: rotateY(90deg); /* Exits to the right */
+}
+
+/* Entry: The new page starts rotated left, then snaps to center */
+.rotate-right-in {
+    transform: rotateY(-90deg); /* Starts rotated (off-screen) */
+    opacity: 0; /* Hidden before transition */
+}
+
+/* Exit: Rotating to the left (e.g., next page) */
+.rotate-left-out {
+    transform: rotateY(-90deg); /* Exits to the left */
+}
+
+/* Entry: The new page starts rotated right, then snaps to center */
+.rotate-left-in {
+    transform: rotateY(90deg); /* Starts rotated (off-screen) */
+    opacity: 0; /* Hidden before transition */
+}
+
+/* State when the transition is completing (allows JS to apply initial state without animation) */
+#content-container.rotating {
+    transition: none; 
+}
+/* --- END: Rotation Styles --- */
+
+/* NEW: Wrapper for pages that are not the hero section (Services, Thank You, etc.) */
+.page-content-wrapper {
+    background: #d4a5a5(255, 255, 255, 0.95); /* Light background for content visibility */
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    border-radius: 24px;
+    padding: 48px 32px;
+    text-align: center;
+    max-width: 900px; /* Ensures consistent width with home/contact */
+    width: 90%;
+    margin: 40px auto; /* Centers the container in the content area */
+    border: 1px solid rgba(255, 255, 255, 0.185);
+    min-height: 70vh;
+}
 /* Services Section */
 .service-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
     margin-top: 24px;
-    margin-left: 40px;
+    margin-left: auto; /* Center within the wrapper */
+    margin-right: auto; /* Center within the wrapper */
+    max-width: 600px; /* constrain grid width */
 }
 .service {
     background: #d2f5b0;
@@ -62,8 +129,14 @@ body {
     border-radius: 8px;
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    cursor: pointer; /* Added for the JS interaction */
+    transition: transform 0.3s ease-in-out; /* For JS hover effect */
 }
- .heading {
+.service:hover {
+    background: #c1e7a0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}    
+.heading {
     font-size: 2rem;
     margin-bottom: 20px;
     color: #013f0b;
@@ -71,6 +144,7 @@ body {
     text-align: center;
     font-weight: 800;
 }
+/* Hover styles are now handled by JS for a more interactive look, but keeping the core styles */
 .service:hover {
     background: #c1e7a0;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -92,11 +166,12 @@ body {
 
 /* Hero Section Styles */
 .page {
-    margin-left: 220px;
-    padding: 40px;
+    /* REMOVED: margin-left: 220px; - Handled by #content-container */
+    padding: 0;
     min-height: 100vh;
-    animation: pageFade 0.8s ease, pageRotate 0.8s ease;
+    /* REMOVED: animation keyframes - Handled by transition.js */
     background: #d2f5b0; 
+    box-sizing: border-box;
 }
 /* Home and Services Page Specific Styles */
 .home-page {
@@ -105,9 +180,14 @@ body {
 
 .services-page {
     background: #f7c6cc; /* pink */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.contact-page {
+     background: #d2f5b0; /* light green */
 }
 .booking-page {
-    margin-left: 220px; 
     min-height: 100vh;
     background-color: #f7c6cc;
     background-size: cover;
@@ -118,7 +198,12 @@ body {
     justify-content: center;
     align-items: center;
 }
-
+.thankyou-page {
+    background: #f7c6cc; /* pink */
+    display: flex; /* Helps center the wrapper */
+    justify-content: center;
+    align-items: flex-start; /* Aligns content to the top */
+}
 .booking-form-wrapper {
     background: #d2f5b0; /* glass effect */
     border-radius: 30px;
@@ -146,7 +231,8 @@ body {
     margin: 0 auto; 
     border-radius: 30px;
     box-shadow: 0 8px 32px rgba(0,0,0,0.18), 0 1.5px 0 #f7c6cc inset;
-    max-width: calc(90vw - 150px); /* nearly full width minus sidebar */
+    /* Adjusted max-width slightly as it is now relative to the content-container's width */
+    max-width: 95%; 
     position: relative;
     margin-left: 40px; 
 }
@@ -225,22 +311,59 @@ footer {
     box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
 
 }
+/* --- Interactive Message Box Styles (For non-blocking alerts) --- */
+#message-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* Initially hidden */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none; /* Allows clicks through the wrapper */
+}
 
+.message-box {
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    max-width: 80%;
+    text-align: center;
+    pointer-events: auto; /* Re-enables pointer events for the box itself */
+}
+
+.message-box.success {
+    background-color: #053b0a; /* Dark green/Success color */
+}
+
+.message-box.error {
+    background-color: #d4a5a5; /* Reddish/Error color matching the palette */
+    color: #3e2f2f;
+}
+
+/* --- End Interactive Message Box Styles --- */
 /* Responsive Design */
-@media (max-width: 1024px) {
-    .swiper-container {
-        margin-left: 180px;
-        width:calc(100% - 180px);
-    }
+@media (max-width: 768px) {
+    /* Removed swiper-container styles as it is not present */
     .sidebar {
-        width:180px;
+        width:100px;
+    }
+    #content-container {
+        margin-left: 180px;
+        width: calc(100% - 180px);
     }
 }
 @media (max-width: 768px){
     .sidebar {
         width: 100%;
         height: auto;
-        position: relative;
+        position: relative; /* Changed to relative for mobile stack */
         top: 0;
         left: 0;
         flex-direction: row;
@@ -248,7 +371,7 @@ footer {
         align-items: center;
     }
     .sidebar ul {
-        display:none;
+        display: none;
         flex-direction: column;
         background: #d4a5a5;
         width: 100%;
@@ -260,10 +383,16 @@ footer {
     .menu-toggle {
         display: block;
     }
-    .swiper-container {
-        margin-left: 0;
+    #content-container {
+        margin-left: 0; /* No margin on mobile */
         width: 100%;
-        margin-top: 60px;
+        margin-top: 0; /* No margin on mobile */
+        perspective: none; /* Disable 3D on small screens */
+    }
+    .service-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 /* Responsive for hero section */
@@ -281,11 +410,4 @@ footer {
     }
 }
 
-@keyframes pageFade {
-    from {opacity: 0;}
-    to {opacity: 1;}
-}
-@keyframes pageRotate {
-    from {transform:rotateY(-30deg);}
-    to {transform:rotateY(0);}
-}
+/* REMOVED: @keyframes pageFade, @keyframes pageRotate - Handled by CSS transitions */

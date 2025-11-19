@@ -3,21 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for booking your appointment with Studio24. Your confirmation is being processed.">
+    <meta name="keywords" content="Thank You, Booking Confirmation, Appointment Success">
     <title>Thank you - Studio24</title>
     <link rel="stylesheet" href="css/style.css"> <!-- Linking css -->
     <script src="https://kit.fontawesome.com/fc50e3df85.js" crossorigin="anonymous"></script>
 </head>
 <body>
-   <aside class="sidebar">
-        <h1> Studio24</h1>
-    <ul>
-    <li><a href="home.html">Home</a></li>
-    <li><a href="services.html">Services</a></li>    
-    <li><a href="contact.html">Contact Us</a></li>
-    <li><a href="booking.html">Book Now</a></li>
-    </ul>
-   </aside>
-    <main class="page">
+    <aside class="sidebar">
+        <img src="images/Beauty Logo Design.png" alt="Design" id="logo" width="150" height="150">
+        <!-- Sidebar navigation with icons -->
+        <ul>
+            <li>
+                <i class="fa-sharp fa-solid fa-house sidebar-icon" style="width:20px; height:20px;"></i>
+                <a href="home.html">Home</a>
+            </li>
+            <li>
+                <i class="fa-sharp fa-solid fa-wand-magic-sparkles sidebar-icon" style="width:20px; height:20px;"></i>
+                <a href="services.html">Services</a>
+            </li>
+            <li>
+                <i class="fa-sharp fa-solid fa-phone sidebar-icon" style="width:20px; height:20px;"></i>
+                <a href="contact.html">Contact Us</a>
+            </li>
+            <li>
+                <i class="fa-sharp fa-solid fa-calendar-days sidebar-icon" style="width:20px; height:20px;"></i>
+                <a href="booking.html">Book Now</a>
+            </li>
+            <li>
+                <i class="fa-sharp fa-solid fa-vr-cardboard sidebar-icon" style="width:20px; height:20px;"></i>
+            <a href="vr.html" class="vr-btn">Enter Virtual Salon</a>
+            </li>
+        </ul>
+    </aside>
+    <main class="page thankyou-page" class="rotating">
         <h1>Thank You for Booking!</h1>
         <p>Your appointment request has been sent. We'll contact you shortly to confirm your appointment.</p>
         <a href="home.html">Back to Home</a>
@@ -26,6 +45,10 @@
     <footer>
         <p>&copy; ST10487211 2025 Studio24.</p>
     </footer>
-    
+    <!-- Message Box Wrapper -->
+    <div id="message-wrapper">
+        <div id="message-box" class="message-box"></div>
+    </div>
+    <script src="js/transition.js"></script> 
 </body>
 </html>
